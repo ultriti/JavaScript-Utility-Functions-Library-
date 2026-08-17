@@ -1,0 +1,18 @@
+{
+  "name": "js-utility-library",
+  "version": "1.0.0",
+  "description": "Reusable JavaScript helper library for arrays, strings, dates, numbers, and currency formatting.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node tests/test.js",
+    "start": "node examples/example.js"
+  },
+  "keywords": [
+    "javascript",
+    "utility",
+    "helpers",
+    "esmodules"
+  ],
+  "license": "MIT"
+}

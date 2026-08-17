@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Utility Library Demo</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --card: #1f2937;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --success: #4ade80;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 32px;
+      }
+
+      h1, h2 {
+        margin-bottom: 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      .card pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        color: var(--success);
+        background: rgba(15, 23, 42, 0.7);
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      .tag {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.15);
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript Utility Library</h1>
+    <div id="app" class="grid"></div>
+
+    <script type="module">
+      import {
+        removeDuplicates,
+        chunkArray,
+        flattenArray,
+        capitalizeWords,
+        slugify,
+        formatDate,
+        addDays,
+        roundNumber,
+        percentage,
+        formatCurrency,
+        formatINR,
+        isPalindrome,
+      } from './src/index.js';
+
+      const examples = [
+        {
+          title: 'Array Utilities',
+          content: {
+            'removeDuplicates([1, 2, 2, 3, 3, 4])': removeDuplicates([1, 2, 2, 3, 3, 4]),
+            'chunkArray([1, 2, 3, 4, 5, 6], 2)': chunkArray([1, 2, 3, 4, 5, 6], 2),
+            'flattenArray([1, [2, [3, 4]], 5])': flattenArray([1, [2, [3, 4]], 5]),
+          },
+        },
+        {
+          title: 'String Utilities',
+          content: {
+            'capitalizeWords("hello world")': capitalizeWords('hello world'),
+            'slugify("Hello, World!")': slugify('Hello, World!'),
+            'isPalindrome("level")': isPalindrome('level'),
+          },
+        },
+        {
+          title: 'Date Utilities',
+          content: {
+            'formatDate(new Date(2024, 0, 15), "YYYY-MM-DD")': formatDate(new Date(2024, 0, 15), 'YYYY-MM-DD'),
+            'addDays(new Date(2024, 0, 15), 10)': formatDate(addDays(new Date(2024, 0, 15), 10), 'YYYY-MM-DD'),
+          },
+        },
+        {
+          title: 'Number Utilities',
+          content: {
+            'roundNumber(12.34567, 2)': roundNumber(12.34567, 2),
+            'percentage(25, 200)': percentage(25, 200),
+          },
+        },
+        {
+          title: 'Currency Utilities',
+          content: {
+            'formatCurrency(125000, "INR", "en-IN")': formatCurrency(125000, 'INR', 'en-IN'),
+            'formatINR(50000)': formatINR(50000),
+          },
+        },
+      ];
+
+      const app = document.getElementById('app');
+
+      examples.forEach((section) => {
+        const sectionEl = document.createElement('section');
+        sectionEl.className = 'card';
+        const title = document.createElement('h2');
+        title.textContent = section.title;
+        sectionEl.appendChild(title);
+
+        Object.entries(section.content).forEach(([label, value]) => {
+          const tag = document.createElement('div');
+          tag.className = 'tag';
+          tag.textContent = label;
+          const output = document.createElement('pre');
+          output.textContent = JSON.stringify(value, null, 2);
+          sectionEl.appendChild(tag);
+          sectionEl.appendChild(output);
+        });
+
+        app.appendChild(sectionEl);
+      });
+
+      window.removeDuplicates = removeDuplicates;
+      window.chunkArray = chunkArray;
+      window.formatCurrency = formatCurrency;
+      window.roundNumber = roundNumber;
+      window.formatDate = formatDate;
+      console.log('Utility library ready. Try commands in the console, e.g. removeDuplicates([1,2,2,3]);');
+    </script>
+  </body>
+</html>
